@@ -13,18 +13,14 @@ Free of installation you can run the program just from the .exe file using the G
 
 ## Mockup
 <video controls src="digitla_dog-1.mp4" title="Title"></video>
-Step 1: Open the .exe file.
 
 ![alt text](<Screenshot 2026-12-14 202644.png>)
-
 Step 1: Open the .exe file.
 
 ![alt text](<Screenshot 2026-12-14 202825.png>)
-
 Step 2: It should open Command Prompt with the code.
 
 ![alt text](<Screenshot 2026-12-14 202906.png>)
-
 Step 3: You should now be able to access the code and interact with the dog.
 
 ## Usage
