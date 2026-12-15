@@ -1,7 +1,9 @@
+//list of libaries to use
 #include <iostream>
 #include <deque>
 #include <string>
 #include <stdexcept>
+#include <fstream>
 
 //class pets that defines all the pet which would be the parent
 class Pets {
@@ -10,14 +12,15 @@ class Pets {
         int happiness;
     public:
         Pets(int hunger, int happiness) : hunger(hunger), happiness(happiness) {}
+        //virtual to make sure it reads the right value when derived from classes
         virtual void pet() = 0;
         virtual void feed() = 0;
         virtual void showStatus() = 0;
         virtual void free() = 0;
 };
 
-//Class dogProfile to make object dog with function to pet and feed
-  class dogProfile : public Pets {
+//Class dog to make object dog with function to pet and feed
+  class dog : public Pets {
     
     // List of varibles to hold the dog's state
     private:
@@ -25,10 +28,10 @@ class Pets {
 
     // List of function which will be used to interact with the dog
     public:
-        dogProfile(int hunger, int happiness) : hunger(hunger), happiness(happiness), choice(0) {}
+        dog(int hunger, int happiness) : Pets(hunger, happiness), choice(0) {}
 
         void option(int choice) {
-            // Switch statment to handle user's choice
+            // Switch statment to handle user's choice for menu setup
             switch(choice) {
                 case 1:
                     pet();
@@ -75,14 +78,25 @@ class Pets {
     };
 
 void displayMenu(int &choice);
+bool errorCheck(int &choice);
 
 int main() {
     
     std::string dogName;
-    dogProfile myDog(0, 0);
+    dog myDog(0, 0);
     int choice;
 
+    // Create and to open file to print out the dog and it state of being.
+    std::ofstream displayFile("dog_display.txt");
 
+    displayFile << " /^ ^\\\n"
+                    "/ 0 0 \\\n"
+                    "V\\ Y /V\n"
+                    " / - \\\n"
+                    "/     |\n"
+                    "V__) ||" << std::endl;
+
+    //Display of the dog and its name.
     std::cout << " /^ ^\\\n"
                  "/ 0 0 \\\n"
                  "V\\ Y /V\n"
@@ -90,28 +104,54 @@ int main() {
                  "/     |\n"
                  "V__) ||" << std::endl;
 
+
     std::cout << "You named your dog: ";
     std::cin >> dogName;
 
-    do {
+    // Trying to run the choice that is not within the valid range (1-4)
+    try {
+        while (choice != 4) {
+            displayMenu(choice);
+            myDog.option(choice);
+        }
+    
+    // Catching invalid argument exceptions for invalid menu choices
+    } catch (const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+        return 1;
+    }
 
-        displayMenu(choice);
-        myDog.option(choice);
 
-    } while (choice !=4);
-
-    return 0;
 }
 
+//function to display the main menu
 void displayMenu(int &choice) { 
 
-    
-    std::cout << "------------------------" << std::endl;
-    std::cout << "        Main Menu        " << std::endl;
-    std::cout << "[1] Pet your dog" << std::endl;
-    std::cout << "[2] Feed your dog" << std::endl;
-    std::cout << "[3] Show your dog's status" << std::endl;
-    std::cout << "[4] Let your dog go free" << std::endl;
-    std::cout << "Enter your choice: ";
-    std::cin >> choice;
+// Using a loop to loop the menu until the user input to exit.
+    bool validChoice = false;
+    while (choice !=4 && validChoice == false) {
+        std::cout << "------------------------" << std::endl;
+        std::cout << "        Main Menu        " << std::endl;
+        std::cout << "[1] Pet your dog" << std::endl;
+        std::cout << "[2] Feed your dog" << std::endl;
+        std::cout << "[3] Show your dog's status" << std::endl;
+        std::cout << "[4] Let your dog go free" << std::endl;
+        std::cout << "Enter your choice: ";
+        std::cin >> choice;
+        validChoice = errorCheck(choice);
+
+    }
+}
+
+// function to check for errors using the return value mechanism
+bool errorCheck(int &choice) {
+    if (choice < 1 || choice > 4) {
+        std::cout << ("Please enter a number between 1 and 4.") << std::endl;
+   
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+        return false;
+    }
+    return true;
 }
