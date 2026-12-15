@@ -13,7 +13,7 @@ Free of installation you can run the program just from the .exe file using the G
 
 ## Mockup
 
-<video controls src="digitla_dog.mp4" title="Title"></video>
+(<video controls src="digitla_dog.mp4" title="Title"></video>)
 
 Step 1: Open the .exe file.
 
