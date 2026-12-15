@@ -13,16 +13,23 @@ Free of installation you can run the program just from the .exe file using the G
 
 ## Mockup
 
-(<video controls src="digitla_dog.mp4" title="Title"></video>)
+<video controls src="digitla_dog.mp4" title="Title"></video>
 
 Step 1: Open the .exe file.
 
+![alt text](<Screenshot 2026-12-14 202644.png>)
+
 Step 2: It should open Command Prompt with the code.
+
+![alt text](<Screenshot 2026-12-14 202825.png>)
 
 Step 3: You should now be able to access the code and interact with the dog.
 
+![alt text](<Screenshot 2026-12-14 202906.png>)
+
 ## Usage
 
+![alt text](<Screenshot 2026-12-14 195901.png>)
 On the screen you have the options to pick different numbers to interact with the dog to feed and pet bying using numbers from 1 - 4.
 
 ## Credits
